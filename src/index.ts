@@ -44,9 +44,7 @@ export interface ServiceTypeDefinitionScoped {
 }
 
 export type ServiceTypeDefinition =
-  | ServiceTypeDefinitionShared
-  | ServiceTypeDefinitionTransient
-  | ServiceTypeDefinitionScoped;
+  ServiceTypeDefinitionShared | ServiceTypeDefinitionTransient | ServiceTypeDefinitionScoped;
 
 export interface ServiceDefinition<T = unknown> {
   type: ServiceTypeDefinition;
