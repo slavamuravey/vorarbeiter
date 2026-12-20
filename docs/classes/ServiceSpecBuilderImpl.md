@@ -6,7 +6,7 @@
 
 # Class: ServiceSpecBuilderImpl
 
-Defined in: [src/index.ts:249](https://github.com/slavamuravey/vorarbeiter/blob/b2cc240d9a8a76c77fbc1410d5a786ddf3d27f7a/src/index.ts#L249)
+Defined in: [src/index.ts:249](https://github.com/slavamuravey/vorarbeiter/blob/v8.1.0/src/index.ts#L249)
 
 ## Implements
 
@@ -28,7 +28,7 @@ Defined in: [src/index.ts:249](https://github.com/slavamuravey/vorarbeiter/blob/
 
 > **getServiceSpec**(): [`ServiceSpec`](../interfaces/ServiceSpec.md)
 
-Defined in: [src/index.ts:259](https://github.com/slavamuravey/vorarbeiter/blob/b2cc240d9a8a76c77fbc1410d5a786ddf3d27f7a/src/index.ts#L259)
+Defined in: [src/index.ts:259](https://github.com/slavamuravey/vorarbeiter/blob/v8.1.0/src/index.ts#L259)
 
 #### Returns
 
@@ -44,7 +44,7 @@ Defined in: [src/index.ts:259](https://github.com/slavamuravey/vorarbeiter/blob/
 
 > **set**\<`T`\>(`id`, `factory`): [`ServiceDefinitionBuilder`](../interfaces/ServiceDefinitionBuilder.md)\<`T`\>
 
-Defined in: [src/index.ts:252](https://github.com/slavamuravey/vorarbeiter/blob/b2cc240d9a8a76c77fbc1410d5a786ddf3d27f7a/src/index.ts#L252)
+Defined in: [src/index.ts:252](https://github.com/slavamuravey/vorarbeiter/blob/v8.1.0/src/index.ts#L252)
 
 #### Type Parameters
 

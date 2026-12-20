@@ -8,7 +8,7 @@
 
 > **ServiceFactoryFunction**\<`T`\> = (`container`) => `T`
 
-Defined in: [src/index.ts:15](https://github.com/slavamuravey/vorarbeiter/blob/b2cc240d9a8a76c77fbc1410d5a786ddf3d27f7a/src/index.ts#L15)
+Defined in: [src/index.ts:15](https://github.com/slavamuravey/vorarbeiter/blob/v8.1.0/src/index.ts#L15)
 
 ## Type Parameters
 

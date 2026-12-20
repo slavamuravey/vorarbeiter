@@ -6,7 +6,7 @@
 
 # Enumeration: ServiceType
 
-Defined in: [src/index.ts:27](https://github.com/slavamuravey/vorarbeiter/blob/b2cc240d9a8a76c77fbc1410d5a786ddf3d27f7a/src/index.ts#L27)
+Defined in: [src/index.ts:27](https://github.com/slavamuravey/vorarbeiter/blob/v8.1.0/src/index.ts#L27)
 
 ## Enumeration Members
 
@@ -14,7 +14,7 @@ Defined in: [src/index.ts:27](https://github.com/slavamuravey/vorarbeiter/blob/b
 
 > **Scoped**: `"scoped"`
 
-Defined in: [src/index.ts:30](https://github.com/slavamuravey/vorarbeiter/blob/b2cc240d9a8a76c77fbc1410d5a786ddf3d27f7a/src/index.ts#L30)
+Defined in: [src/index.ts:30](https://github.com/slavamuravey/vorarbeiter/blob/v8.1.0/src/index.ts#L30)
 
 ***
 
@@ -22,7 +22,7 @@ Defined in: [src/index.ts:30](https://github.com/slavamuravey/vorarbeiter/blob/b
 
 > **Shared**: `"shared"`
 
-Defined in: [src/index.ts:28](https://github.com/slavamuravey/vorarbeiter/blob/b2cc240d9a8a76c77fbc1410d5a786ddf3d27f7a/src/index.ts#L28)
+Defined in: [src/index.ts:28](https://github.com/slavamuravey/vorarbeiter/blob/v8.1.0/src/index.ts#L28)
 
 ***
 
@@ -30,4 +30,4 @@ Defined in: [src/index.ts:28](https://github.com/slavamuravey/vorarbeiter/blob/b
 
 > **Transient**: `"transient"`
 
-Defined in: [src/index.ts:29](https://github.com/slavamuravey/vorarbeiter/blob/b2cc240d9a8a76c77fbc1410d5a786ddf3d27f7a/src/index.ts#L29)
+Defined in: [src/index.ts:29](https://github.com/slavamuravey/vorarbeiter/blob/v8.1.0/src/index.ts#L29)

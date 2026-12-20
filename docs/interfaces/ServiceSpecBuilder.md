@@ -6,7 +6,7 @@
 
 # Interface: ServiceSpecBuilder
 
-Defined in: [src/index.ts:244](https://github.com/slavamuravey/vorarbeiter/blob/b2cc240d9a8a76c77fbc1410d5a786ddf3d27f7a/src/index.ts#L244)
+Defined in: [src/index.ts:244](https://github.com/slavamuravey/vorarbeiter/blob/v8.1.0/src/index.ts#L244)
 
 ## Methods
 
@@ -14,7 +14,7 @@ Defined in: [src/index.ts:244](https://github.com/slavamuravey/vorarbeiter/blob/
 
 > **getServiceSpec**(): [`ServiceSpec`](ServiceSpec.md)
 
-Defined in: [src/index.ts:246](https://github.com/slavamuravey/vorarbeiter/blob/b2cc240d9a8a76c77fbc1410d5a786ddf3d27f7a/src/index.ts#L246)
+Defined in: [src/index.ts:246](https://github.com/slavamuravey/vorarbeiter/blob/v8.1.0/src/index.ts#L246)
 
 #### Returns
 
@@ -26,7 +26,7 @@ Defined in: [src/index.ts:246](https://github.com/slavamuravey/vorarbeiter/blob/
 
 > **set**\<`T`\>(`id`, `factory`): [`ServiceDefinitionBuilder`](ServiceDefinitionBuilder.md)\<`T`\>
 
-Defined in: [src/index.ts:245](https://github.com/slavamuravey/vorarbeiter/blob/b2cc240d9a8a76c77fbc1410d5a786ddf3d27f7a/src/index.ts#L245)
+Defined in: [src/index.ts:245](https://github.com/slavamuravey/vorarbeiter/blob/v8.1.0/src/index.ts#L245)
 
 #### Type Parameters
 

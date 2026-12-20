@@ -8,7 +8,7 @@
 
 > **ServiceInjectorFunction**\<`T`\> = (`service`, `container`) => `void`
 
-Defined in: [src/index.ts:23](https://github.com/slavamuravey/vorarbeiter/blob/b2cc240d9a8a76c77fbc1410d5a786ddf3d27f7a/src/index.ts#L23)
+Defined in: [src/index.ts:23](https://github.com/slavamuravey/vorarbeiter/blob/v8.1.0/src/index.ts#L23)
 
 ## Type Parameters
 

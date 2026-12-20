@@ -34,7 +34,7 @@
     "build:types": "tsc --project tsconfig.types.json",
     "build:es": "tsc --project tsconfig.es.json",
     "example": "tsx example/example.ts",
-    "docs": "typedoc --plugin typedoc-plugin-markdown --readme none --out docs src/index.ts",
+    "docs": "typedoc --plugin typedoc-plugin-markdown --readme none --out docs src/index.ts --gitRevision $(git describe --tags --abbrev=0 2>/dev/null || echo main)",
     "test": "vitest run",
     "coverage": "vitest run --coverage --coverage.thresholds.lines=100 --coverage.thresholds.branches=100 --coverage.thresholds.functions=100 --coverage.thresholds.statements=100",
     "typecheck": "tsc --project tsconfig.typecheck.json",

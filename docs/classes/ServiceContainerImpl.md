@@ -6,7 +6,7 @@
 
 # Class: ServiceContainerImpl
 
-Defined in: [src/index.ts:66](https://github.com/slavamuravey/vorarbeiter/blob/b2cc240d9a8a76c77fbc1410d5a786ddf3d27f7a/src/index.ts#L66)
+Defined in: [src/index.ts:66](https://github.com/slavamuravey/vorarbeiter/blob/v8.1.0/src/index.ts#L66)
 
 ## Implements
 
@@ -18,7 +18,7 @@ Defined in: [src/index.ts:66](https://github.com/slavamuravey/vorarbeiter/blob/b
 
 > **new ServiceContainerImpl**(`spec`): `ServiceContainerImpl`
 
-Defined in: [src/index.ts:71](https://github.com/slavamuravey/vorarbeiter/blob/b2cc240d9a8a76c77fbc1410d5a786ddf3d27f7a/src/index.ts#L71)
+Defined in: [src/index.ts:71](https://github.com/slavamuravey/vorarbeiter/blob/v8.1.0/src/index.ts#L71)
 
 #### Parameters
 
@@ -36,7 +36,7 @@ Defined in: [src/index.ts:71](https://github.com/slavamuravey/vorarbeiter/blob/b
 
 > **get**\<`T`\>(`id`): `T`
 
-Defined in: [src/index.ts:73](https://github.com/slavamuravey/vorarbeiter/blob/b2cc240d9a8a76c77fbc1410d5a786ddf3d27f7a/src/index.ts#L73)
+Defined in: [src/index.ts:73](https://github.com/slavamuravey/vorarbeiter/blob/v8.1.0/src/index.ts#L73)
 
 #### Type Parameters
 
@@ -64,7 +64,7 @@ Defined in: [src/index.ts:73](https://github.com/slavamuravey/vorarbeiter/blob/b
 
 > **has**(`id`): `boolean`
 
-Defined in: [src/index.ts:145](https://github.com/slavamuravey/vorarbeiter/blob/b2cc240d9a8a76c77fbc1410d5a786ddf3d27f7a/src/index.ts#L145)
+Defined in: [src/index.ts:145](https://github.com/slavamuravey/vorarbeiter/blob/v8.1.0/src/index.ts#L145)
 
 #### Parameters
 

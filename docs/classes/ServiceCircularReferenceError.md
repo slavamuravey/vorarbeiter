@@ -6,7 +6,7 @@
 
 # Class: ServiceCircularReferenceError
 
-Defined in: [src/index.ts:280](https://github.com/slavamuravey/vorarbeiter/blob/b2cc240d9a8a76c77fbc1410d5a786ddf3d27f7a/src/index.ts#L280)
+Defined in: [src/index.ts:280](https://github.com/slavamuravey/vorarbeiter/blob/v8.1.0/src/index.ts#L280)
 
 ## Extends
 
@@ -18,7 +18,7 @@ Defined in: [src/index.ts:280](https://github.com/slavamuravey/vorarbeiter/blob/
 
 > **new ServiceCircularReferenceError**(`id`, `referenceChain`): `ServiceCircularReferenceError`
 
-Defined in: [src/index.ts:281](https://github.com/slavamuravey/vorarbeiter/blob/b2cc240d9a8a76c77fbc1410d5a786ddf3d27f7a/src/index.ts#L281)
+Defined in: [src/index.ts:281](https://github.com/slavamuravey/vorarbeiter/blob/v8.1.0/src/index.ts#L281)
 
 #### Parameters
 
@@ -56,7 +56,7 @@ Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:26
 
 > `readonly` **id**: [`ServiceId`](../type-aliases/ServiceId.md)
 
-Defined in: [src/index.ts:282](https://github.com/slavamuravey/vorarbeiter/blob/b2cc240d9a8a76c77fbc1410d5a786ddf3d27f7a/src/index.ts#L282)
+Defined in: [src/index.ts:282](https://github.com/slavamuravey/vorarbeiter/blob/v8.1.0/src/index.ts#L282)
 
 ***
 
@@ -88,7 +88,7 @@ Defined in: node\_modules/typescript/lib/lib.es5.d.ts:1076
 
 > `readonly` **referenceChain**: [`ServiceId`](../type-aliases/ServiceId.md)[]
 
-Defined in: [src/index.ts:283](https://github.com/slavamuravey/vorarbeiter/blob/b2cc240d9a8a76c77fbc1410d5a786ddf3d27f7a/src/index.ts#L283)
+Defined in: [src/index.ts:283](https://github.com/slavamuravey/vorarbeiter/blob/v8.1.0/src/index.ts#L283)
 
 ***
 

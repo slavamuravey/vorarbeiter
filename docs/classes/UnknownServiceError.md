@@ -6,7 +6,7 @@
 
 # Class: UnknownServiceError
 
-Defined in: [src/index.ts:273](https://github.com/slavamuravey/vorarbeiter/blob/b2cc240d9a8a76c77fbc1410d5a786ddf3d27f7a/src/index.ts#L273)
+Defined in: [src/index.ts:273](https://github.com/slavamuravey/vorarbeiter/blob/v8.1.0/src/index.ts#L273)
 
 ## Extends
 
@@ -18,7 +18,7 @@ Defined in: [src/index.ts:273](https://github.com/slavamuravey/vorarbeiter/blob/
 
 > **new UnknownServiceError**(`id`): `UnknownServiceError`
 
-Defined in: [src/index.ts:274](https://github.com/slavamuravey/vorarbeiter/blob/b2cc240d9a8a76c77fbc1410d5a786ddf3d27f7a/src/index.ts#L274)
+Defined in: [src/index.ts:274](https://github.com/slavamuravey/vorarbeiter/blob/v8.1.0/src/index.ts#L274)
 
 #### Parameters
 
@@ -52,7 +52,7 @@ Defined in: node\_modules/typescript/lib/lib.es2022.error.d.ts:26
 
 > `readonly` **id**: [`ServiceId`](../type-aliases/ServiceId.md)
 
-Defined in: [src/index.ts:274](https://github.com/slavamuravey/vorarbeiter/blob/b2cc240d9a8a76c77fbc1410d5a786ddf3d27f7a/src/index.ts#L274)
+Defined in: [src/index.ts:274](https://github.com/slavamuravey/vorarbeiter/blob/v8.1.0/src/index.ts#L274)
 
 ***
 

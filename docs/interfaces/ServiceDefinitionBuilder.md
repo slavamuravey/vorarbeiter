@@ -6,7 +6,7 @@
 
 # Interface: ServiceDefinitionBuilder\<T\>
 
-Defined in: [src/index.ts:198](https://github.com/slavamuravey/vorarbeiter/blob/b2cc240d9a8a76c77fbc1410d5a786ddf3d27f7a/src/index.ts#L198)
+Defined in: [src/index.ts:198](https://github.com/slavamuravey/vorarbeiter/blob/v8.1.0/src/index.ts#L198)
 
 ## Type Parameters
 
@@ -20,7 +20,7 @@ Defined in: [src/index.ts:198](https://github.com/slavamuravey/vorarbeiter/blob/
 
 > **getServiceDefinition**(): [`ServiceDefinition`](ServiceDefinition.md)\<`T`\>
 
-Defined in: [src/index.ts:203](https://github.com/slavamuravey/vorarbeiter/blob/b2cc240d9a8a76c77fbc1410d5a786ddf3d27f7a/src/index.ts#L203)
+Defined in: [src/index.ts:203](https://github.com/slavamuravey/vorarbeiter/blob/v8.1.0/src/index.ts#L203)
 
 #### Returns
 
@@ -32,7 +32,7 @@ Defined in: [src/index.ts:203](https://github.com/slavamuravey/vorarbeiter/blob/
 
 > **scoped**(`contextResolver`): `ServiceDefinitionBuilder`\<`T`\>
 
-Defined in: [src/index.ts:201](https://github.com/slavamuravey/vorarbeiter/blob/b2cc240d9a8a76c77fbc1410d5a786ddf3d27f7a/src/index.ts#L201)
+Defined in: [src/index.ts:201](https://github.com/slavamuravey/vorarbeiter/blob/v8.1.0/src/index.ts#L201)
 
 #### Parameters
 
@@ -50,7 +50,7 @@ Defined in: [src/index.ts:201](https://github.com/slavamuravey/vorarbeiter/blob/
 
 > **shared**(): `ServiceDefinitionBuilder`\<`T`\>
 
-Defined in: [src/index.ts:199](https://github.com/slavamuravey/vorarbeiter/blob/b2cc240d9a8a76c77fbc1410d5a786ddf3d27f7a/src/index.ts#L199)
+Defined in: [src/index.ts:199](https://github.com/slavamuravey/vorarbeiter/blob/v8.1.0/src/index.ts#L199)
 
 #### Returns
 
@@ -62,7 +62,7 @@ Defined in: [src/index.ts:199](https://github.com/slavamuravey/vorarbeiter/blob/
 
 > **transient**(): `ServiceDefinitionBuilder`\<`T`\>
 
-Defined in: [src/index.ts:200](https://github.com/slavamuravey/vorarbeiter/blob/b2cc240d9a8a76c77fbc1410d5a786ddf3d27f7a/src/index.ts#L200)
+Defined in: [src/index.ts:200](https://github.com/slavamuravey/vorarbeiter/blob/v8.1.0/src/index.ts#L200)
 
 #### Returns
 
@@ -74,7 +74,7 @@ Defined in: [src/index.ts:200](https://github.com/slavamuravey/vorarbeiter/blob/
 
 > **withInjector**(`injector`): `ServiceDefinitionBuilder`\<`T`\>
 
-Defined in: [src/index.ts:202](https://github.com/slavamuravey/vorarbeiter/blob/b2cc240d9a8a76c77fbc1410d5a786ddf3d27f7a/src/index.ts#L202)
+Defined in: [src/index.ts:202](https://github.com/slavamuravey/vorarbeiter/blob/v8.1.0/src/index.ts#L202)
 
 #### Parameters
 

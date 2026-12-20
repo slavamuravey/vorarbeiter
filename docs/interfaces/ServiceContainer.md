@@ -6,7 +6,7 @@
 
 # Interface: ServiceContainer
 
-Defined in: [src/index.ts:61](https://github.com/slavamuravey/vorarbeiter/blob/b2cc240d9a8a76c77fbc1410d5a786ddf3d27f7a/src/index.ts#L61)
+Defined in: [src/index.ts:61](https://github.com/slavamuravey/vorarbeiter/blob/v8.1.0/src/index.ts#L61)
 
 ## Methods
 
@@ -14,7 +14,7 @@ Defined in: [src/index.ts:61](https://github.com/slavamuravey/vorarbeiter/blob/b
 
 > **get**\<`T`\>(`id`): `T`
 
-Defined in: [src/index.ts:62](https://github.com/slavamuravey/vorarbeiter/blob/b2cc240d9a8a76c77fbc1410d5a786ddf3d27f7a/src/index.ts#L62)
+Defined in: [src/index.ts:62](https://github.com/slavamuravey/vorarbeiter/blob/v8.1.0/src/index.ts#L62)
 
 #### Type Parameters
 
@@ -38,7 +38,7 @@ Defined in: [src/index.ts:62](https://github.com/slavamuravey/vorarbeiter/blob/b
 
 > **has**(`id`): `boolean`
 
-Defined in: [src/index.ts:63](https://github.com/slavamuravey/vorarbeiter/blob/b2cc240d9a8a76c77fbc1410d5a786ddf3d27f7a/src/index.ts#L63)
+Defined in: [src/index.ts:63](https://github.com/slavamuravey/vorarbeiter/blob/v8.1.0/src/index.ts#L63)
 
 #### Parameters
 
