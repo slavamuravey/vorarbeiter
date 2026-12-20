@@ -6,6 +6,7 @@ A simple TypeScript service container (IoC / DI) library. Single source file: `s
 
 - `npm run lint` — ESLint over `src` + `example` (airbnb-base + prettier, printWidth 120, arrowParens avoid, no trailing commas, sorted imports via `simple-import-sort`)
 - `npm test` — vitest run (`src/index.test.ts`)
+- `npm run coverage` — vitest with v8 coverage and hard 100% thresholds (lines/branches/functions/statements); keep `src/index.ts` fully covered
 - `npm run typecheck` — `tsc --noEmit` over `src` + `example` via `tsconfig.typecheck.json`; run it on every change to verify types are intact
 - `npm run build` — full build: `build:es` (tsc → `es/`), `build:dist` (rollup → CJS/ESM/UMD dev + `.min.js` prod in `dist/`), `build:types` (tsc → `dist/index.d.ts`)
 - `npm run clean` — removes `dist/` and `es/`
