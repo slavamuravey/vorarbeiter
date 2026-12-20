@@ -228,6 +228,25 @@ test("circular dependencies can be prevented with setter or property injection",
   assert.deepEqual(serviceContainer.get<HeadTail>("tail"), { head: "head", tail: "tail" });
 });
 
+test("transient service injector cannot recurse into itself", () => {
+  const specBuilder = createServiceSpecBuilder();
+  specBuilder
+    .set<MyService>("loop", () => ({ serviceName: "loop" }))
+    .transient()
+    .withInjector((service, container) => {
+      container.get<MyService>("loop");
+    });
+
+  const spec: ServiceSpec = specBuilder.getServiceSpec();
+
+  const serviceContainer: ServiceContainer = createServiceContainer(spec);
+
+  assert.throws(() => serviceContainer.get("loop"), {
+    name: "ServiceCircularReferenceError",
+    message: "circular dependency detected: loop -> loop"
+  });
+});
+
 test("failed factory does not leave the service in loading state", () => {
   const specBuilder = createServiceSpecBuilder();
   specBuilder.set<MyService>("broken", () => {

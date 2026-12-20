@@ -94,7 +94,7 @@ export class ServiceContainerImpl implements ServiceContainer {
       return this.services.get(id) as T;
     }
 
-    const service = this.createService<T>(id);
+    const service = this.createServiceGuarded<T>(id);
     this.services.set(id, service);
     this.executeInjection(id, service);
 
@@ -102,10 +102,16 @@ export class ServiceContainerImpl implements ServiceContainer {
   }
 
   private resolveServiceTransient<T>(id: ServiceId): T {
-    const service = this.createService<T>(id);
-    this.executeInjection(id, service);
-
-    return service;
+    // transient services are never cached, so the guard must cover injection
+    // as well: a self-reference from the injector would otherwise recurse forever
+    this.enterLoading(id);
+    try {
+      const service = this.createService<T>(id);
+      this.executeInjection(id, service);
+      return service;
+    } finally {
+      this.loading.delete(id);
+    }
   }
 
   private resolveServiceScoped<T>(id: ServiceId): T {
@@ -119,7 +125,7 @@ export class ServiceContainerImpl implements ServiceContainer {
       return ctxMap.get(ctx)!;
     }
 
-    const service = this.createService<T>(id);
+    const service = this.createServiceGuarded<T>(id);
     ctxMap.set(ctx, service);
     this.executeInjection(id, service);
 
@@ -130,19 +136,27 @@ export class ServiceContainerImpl implements ServiceContainer {
     return this.services.has(id);
   }
 
-  private createService<T>(id: ServiceId): T {
-    if (this.loading.has(id)) {
-      throw new ServiceCircularReferenceError(id, [...this.loading.values(), id]);
-    }
-    const definition = this.spec.services.get(id) as ServiceDefinition<T>;
-    const { factory } = definition;
-
-    this.loading.add(id);
+  private createServiceGuarded<T>(id: ServiceId): T {
+    this.enterLoading(id);
     try {
-      return typeof factory === "function" ? factory(this) : factory.create(this);
+      return this.createService<T>(id);
     } finally {
       this.loading.delete(id);
     }
+  }
+
+  private enterLoading(id: ServiceId) {
+    if (this.loading.has(id)) {
+      throw new ServiceCircularReferenceError(id, [...this.loading.values(), id]);
+    }
+    this.loading.add(id);
+  }
+
+  private createService<T>(id: ServiceId): T {
+    const definition = this.spec.services.get(id) as ServiceDefinition<T>;
+    const { factory } = definition;
+
+    return typeof factory === "function" ? factory(this) : factory.create(this);
   }
 
   private executeInjection<T>(id: ServiceId, service: T) {
