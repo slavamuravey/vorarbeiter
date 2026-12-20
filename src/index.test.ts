@@ -1,6 +1,6 @@
 import assert from "node:assert";
 
-import { describe, it, test } from "vitest";
+import { beforeEach, describe, it, test } from "vitest";
 
 import {
   createServiceContainer,
@@ -34,6 +34,11 @@ interface ServiceA {
 interface HeadTail {
   head?: string;
   tail: string;
+}
+
+interface InjectedService {
+  serviceName: string;
+  baseServiceName?: string;
 }
 
 test("service container resolves dependencies", () => {
@@ -81,8 +86,6 @@ test("shared service instances are the same", () => {
 });
 
 describe("scoped service instances", () => {
-  const ctx1: object = Object.create(null);
-  const ctx2: object = Object.create(null);
   let ctx: object;
   const specBuilder = createServiceSpecBuilder();
   specBuilder.set<MyService>("myScopedService", () => ({ serviceName: "My scoped service" })).scoped(() => ctx);
@@ -91,8 +94,11 @@ describe("scoped service instances", () => {
 
   const serviceContainer: ServiceContainer = createServiceContainer(spec);
 
+  beforeEach(() => {
+    ctx = Object.create(null);
+  });
+
   it("should be the same within one scope", () => {
-    ctx = ctx1;
     const myScopedServiceInstance1 = serviceContainer.get<MyService>("myScopedService");
     const myScopedServiceInstance2 = serviceContainer.get<MyService>("myScopedService");
 
@@ -100,9 +106,8 @@ describe("scoped service instances", () => {
   });
 
   it("should be different from different scopes", () => {
-    ctx = ctx1;
     const myScopedServiceInstance1 = serviceContainer.get<MyService>("myScopedService");
-    ctx = ctx2;
+    ctx = Object.create(null);
     const myScopedServiceInstance2 = serviceContainer.get<MyService>("myScopedService");
 
     assert.notStrictEqual(myScopedServiceInstance1, myScopedServiceInstance2);
@@ -324,6 +329,107 @@ test("failed factory does not leave the service in loading state", () => {
 
   // second attempt must throw the original factory error, not a false circular reference
   assert.throws(() => serviceContainer.get("broken"), { name: "Error", message: "factory boom" });
+});
+
+test("object-style factory is supported", () => {
+  const specBuilder = createServiceSpecBuilder();
+  specBuilder.set<Car>("car", {
+    create: container => {
+      const driver = container.get<Driver>("driver");
+      return {
+        getDriverName: () => driver.getName()
+      };
+    }
+  });
+  specBuilder.set<Driver>("driver", () => ({
+    getName: () => "Michael Schumacher"
+  }));
+
+  const spec: ServiceSpec = specBuilder.getServiceSpec();
+
+  const serviceContainer: ServiceContainer = createServiceContainer(spec);
+
+  assert.strictEqual(serviceContainer.get<Car>("car").getDriverName(), "Michael Schumacher");
+});
+
+test("object-style injector is supported", () => {
+  const specBuilder = createServiceSpecBuilder();
+  specBuilder
+    .set<InjectedService>("injected", () => ({ serviceName: "injected" }))
+    .withInjector({
+      inject: (service, container) => {
+        // eslint-disable-next-line no-param-reassign
+        service.baseServiceName = container.get<InjectedService>("base").serviceName;
+      }
+    });
+  specBuilder.set<InjectedService>("base", () => ({ serviceName: "base" }));
+
+  const spec: ServiceSpec = specBuilder.getServiceSpec();
+
+  const serviceContainer: ServiceContainer = createServiceContainer(spec);
+
+  assert.deepEqual(serviceContainer.get<InjectedService>("injected"), {
+    serviceName: "injected",
+    baseServiceName: "base"
+  });
+});
+
+test("object-style context resolver is supported", () => {
+  let currentCtx: object = Object.create(null);
+
+  const specBuilder = createServiceSpecBuilder();
+  specBuilder
+    .set<MyService>("scopedByObject", () => ({ serviceName: "scoped by object" }))
+    .scoped({
+      resolveContext: () => currentCtx
+    });
+
+  const spec: ServiceSpec = specBuilder.getServiceSpec();
+
+  const serviceContainer: ServiceContainer = createServiceContainer(spec);
+
+  const instance1 = serviceContainer.get<MyService>("scopedByObject");
+  const instance2 = serviceContainer.get<MyService>("scopedByObject");
+  assert.strictEqual(instance1, instance2);
+
+  currentCtx = Object.create(null);
+  const instance3 = serviceContainer.get<MyService>("scopedByObject");
+  assert.notStrictEqual(instance1, instance3);
+});
+
+test("transient services are injected on every retrieval", () => {
+  let injections = 0;
+
+  const specBuilder = createServiceSpecBuilder();
+  specBuilder
+    .set<MyService>("transientInjected", () => ({ serviceName: "transient" }))
+    .transient()
+    .withInjector(() => {
+      injections += 1;
+    });
+
+  const spec: ServiceSpec = specBuilder.getServiceSpec();
+
+  const serviceContainer: ServiceContainer = createServiceContainer(spec);
+
+  const instance1 = serviceContainer.get<MyService>("transientInjected");
+  const instance2 = serviceContainer.get<MyService>("transientInjected");
+
+  assert.notStrictEqual(instance1, instance2);
+  assert.strictEqual(injections, 2);
+});
+
+test("symbol service ids work with get", () => {
+  const id: ServiceId = Symbol.for("greetedBySymbol");
+
+  const specBuilder = createServiceSpecBuilder();
+  specBuilder.set<MyService>(id, () => ({ serviceName: "by symbol" }));
+
+  const spec: ServiceSpec = specBuilder.getServiceSpec();
+
+  const serviceContainer: ServiceContainer = createServiceContainer(spec);
+
+  assert.strictEqual(serviceContainer.get<MyService>(id).serviceName, "by symbol");
 });
 
 test("symbol service identifiers convert to strings correctly", () => {
