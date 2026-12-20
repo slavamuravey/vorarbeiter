@@ -205,3 +205,7 @@ specBuilder
 ```
 
 This way we can perform property and setter injection.
+
+### Documentation
+
+For complete API reference, see [API documentation](https://github.com/slavamuravey/vorarbeiter/blob/main/docs/README.md).

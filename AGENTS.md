@@ -11,6 +11,7 @@ A simple TypeScript service container (IoC / DI) library. Single source file: `s
 - `npm run build` — full build: `build:es` (tsc → `es/`), `build:dist` (rollup → CJS/ESM/UMD dev + `.min.js` prod in `dist/`), `build:types` (tsc → `dist/index.d.ts`)
 - `npm run clean` — removes `dist/` and `es/`
 - `npm run example` — runs `example/example.ts` via tsx
+- `npm run docs` — TypeDoc + typedoc-plugin-markdown → `docs/` (committed to the repo; README links to `docs/README.md`); included in `npm run build`
 
 CI (`.github/workflows/ci.yml`): lint, then test on Node via `./.github/actions/setup`.
 
