@@ -4,7 +4,7 @@ A simple TypeScript service container (IoC / DI) library. Single source file: `s
 
 ## Commands
 
-- `npm run lint` — ESLint over `src` + `example` (airbnb-base + prettier, printWidth 120, arrowParens avoid, no trailing commas, sorted imports via `simple-import-sort`)
+- `npm run lint` — ESLint 10 flat config (`eslint.config.mjs`) over the whole repo: `@eslint/js` + `typescript-eslint` recommended, prettier (printWidth 120, arrowParens avoid, no trailing commas) via `eslint-plugin-prettier`, sorted imports via `simple-import-sort`, plus `curly: all` and `no-param-reassign`
 - `npm test` — vitest run (`src/index.test.ts`)
 - `npm run coverage` — vitest with v8 coverage and hard 100% thresholds (lines/branches/functions/statements); keep `src/index.ts` fully covered
 - `npm run typecheck` — `tsc --noEmit` over `src` + `example` via `tsconfig.typecheck.json`; run it on every change to verify types are intact

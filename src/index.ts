@@ -44,9 +44,7 @@ export interface ServiceTypeDefinitionScoped {
 }
 
 export type ServiceTypeDefinition =
-  | ServiceTypeDefinitionShared
-  | ServiceTypeDefinitionTransient
-  | ServiceTypeDefinitionScoped;
+  ServiceTypeDefinitionShared | ServiceTypeDefinitionTransient | ServiceTypeDefinitionScoped;
 
 export interface ServiceDefinition<T = unknown> {
   type: ServiceTypeDefinition;
@@ -78,7 +76,7 @@ export class ServiceContainerImpl implements ServiceContainer {
     }
 
     const definition = this.spec.services.get(id) as ServiceDefinition<T>;
-    // eslint-disable-next-line default-case
+
     switch (definition.type.name) {
       case ServiceType.Transient:
         return this.resolveServiceTransient(id);
