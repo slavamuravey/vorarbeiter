@@ -26,15 +26,7 @@ export default tseslint.config(
       "simple-import-sort": importSort
     },
     rules: {
-      "prettier/prettier": [
-        "error",
-        {
-          trailingComma: "none",
-          printWidth: 120,
-          arrowParens: "avoid",
-          endOfLine: "auto"
-        }
-      ],
+      "prettier/prettier": "error",
       "simple-import-sort/imports": "error",
       curly: ["error", "all"],
       "no-param-reassign": ["error", { props: true }]
