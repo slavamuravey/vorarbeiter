@@ -6,6 +6,7 @@ A simple TypeScript service container (IoC / DI) library. Single source file: `s
 
 - `npm run lint` — ESLint over `src` + `example` (airbnb-base + prettier, printWidth 120, arrowParens avoid, no trailing commas, sorted imports via `simple-import-sort`)
 - `npm test` — vitest run (`src/index.test.ts`)
+- `npm run typecheck` — `tsc --noEmit` over `src` + `example` via `tsconfig.typecheck.json`; run it on every change to verify types are intact
 - `npm run build` — full build: `build:es` (tsc → `es/`), `build:dist` (rollup → CJS/ESM/UMD dev + `.min.js` prod in `dist/`), `build:types` (tsc → `dist/index.d.ts`)
 - `npm run clean` — removes `dist/` and `es/`
 - `npm run example` — runs `example/example.ts` via tsx
@@ -36,6 +37,6 @@ Public API is everything exported from `src/index.ts`:
 - Summary in English, imperative mood, lowercase after the type, no trailing period, ≤72 chars.
 - Body (after blank line): explain what was wrong / what changed and why; wrap at ~72 chars. Mention added tests when a fix includes a regression test.
 - Stage only files related to the change (`git add <files>`); never sweep in unrelated untracked/modified files without asking.
-- Before committing, ensure `npm test` and `npm run lint` pass.
+- Before committing, ensure `npm test`, `npm run typecheck` and `npm run lint` all pass.
 - Do not bump versions or create tags unless explicitly asked.
 - Do not `git push` unless explicitly asked.

@@ -27,6 +27,7 @@
     "build:es": "tsc --project tsconfig.es.json",
     "example": "tsx example/example.ts",
     "test": "vitest run",
+    "typecheck": "tsc --project tsconfig.typecheck.json",
     "lint": "eslint {src,example}/**/* ./*.js --ext .js,.ts",
     "lint:fix": "npm run lint -- --fix",
     "prepublishOnly": "npm run clean && npm run build"
