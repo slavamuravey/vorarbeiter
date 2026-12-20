@@ -81,6 +81,17 @@ console.log(car.getDriverName());
 
 6. Get string "Michael Schumacher".
 
+### Checking service availability
+
+The container can tell whether a service is registered:
+
+```typescript
+serviceContainer.has("car"); // true
+serviceContainer.has("unknownService"); // false
+```
+
+`has` reflects the service specification (whether the service is registered), not whether it has already been instantiated.
+
 ### Service scope
 
 #### Shared
