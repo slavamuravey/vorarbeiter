@@ -5,6 +5,9 @@
   />
 </p>
 
+[![CI](https://github.com/slavamuravey/vorarbeiter/actions/workflows/ci.yml/badge.svg)](https://github.com/slavamuravey/vorarbeiter/actions/workflows/ci.yml)
+[![npm version](https://img.shields.io/npm/v/vorarbeiter.svg)](https://www.npmjs.com/package/vorarbeiter)
+
 ## A simple service container
 
 ### Installation
