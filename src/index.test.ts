@@ -228,6 +228,22 @@ test("circular dependencies can be prevented with setter or property injection",
   assert.deepEqual(serviceContainer.get<HeadTail>("tail"), { head: "head", tail: "tail" });
 });
 
+test("failed factory does not leave the service in loading state", () => {
+  const specBuilder = createServiceSpecBuilder();
+  specBuilder.set<MyService>("broken", () => {
+    throw new Error("factory boom");
+  });
+
+  const spec: ServiceSpec = specBuilder.getServiceSpec();
+
+  const serviceContainer: ServiceContainer = createServiceContainer(spec);
+
+  assert.throws(() => serviceContainer.get("broken"), { message: "factory boom" });
+
+  // second attempt must throw the original factory error, not a false circular reference
+  assert.throws(() => serviceContainer.get("broken"), { name: "Error", message: "factory boom" });
+});
+
 test("symbol service identifiers convert to strings correctly", () => {
   const serviceId: ServiceId = Symbol.for("someService");
   const referenceChain: ServiceId[] = [

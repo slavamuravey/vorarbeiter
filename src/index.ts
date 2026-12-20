@@ -138,10 +138,11 @@ export class ServiceContainerImpl implements ServiceContainer {
     const { factory } = definition;
 
     this.loading.add(id);
-    const service = typeof factory === "function" ? factory(this) : factory.create(this);
-    this.loading.delete(id);
-
-    return service;
+    try {
+      return typeof factory === "function" ? factory(this) : factory.create(this);
+    } finally {
+      this.loading.delete(id);
+    }
   }
 
   private executeInjection<T>(id: ServiceId, service: T) {
