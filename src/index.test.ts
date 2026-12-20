@@ -228,6 +228,53 @@ test("circular dependencies can be prevented with setter or property injection",
   assert.deepEqual(serviceContainer.get<HeadTail>("tail"), { head: "head", tail: "tail" });
 });
 
+test("shared service is not cached when its injector throws", () => {
+  let factoryCalls = 0;
+
+  const specBuilder = createServiceSpecBuilder();
+  specBuilder
+    .set<MyService>("brokenInjection", () => {
+      factoryCalls += 1;
+      return { serviceName: "broken" };
+    })
+    .withInjector(() => {
+      throw new Error("inject boom");
+    });
+
+  const spec: ServiceSpec = specBuilder.getServiceSpec();
+
+  const serviceContainer: ServiceContainer = createServiceContainer(spec);
+
+  assert.throws(() => serviceContainer.get("brokenInjection"), { message: "inject boom" });
+  // the half-injected instance must not stay cached: factory runs again
+  assert.throws(() => serviceContainer.get("brokenInjection"), { message: "inject boom" });
+  assert.strictEqual(factoryCalls, 2);
+});
+
+test("scoped service is not cached for the context when its injector throws", () => {
+  const ctx: object = Object.create(null);
+  let factoryCalls = 0;
+
+  const specBuilder = createServiceSpecBuilder();
+  specBuilder
+    .set<MyService>("brokenScoped", () => {
+      factoryCalls += 1;
+      return { serviceName: "broken scoped" };
+    })
+    .scoped(() => ctx)
+    .withInjector(() => {
+      throw new Error("scoped inject boom");
+    });
+
+  const spec: ServiceSpec = specBuilder.getServiceSpec();
+
+  const serviceContainer: ServiceContainer = createServiceContainer(spec);
+
+  assert.throws(() => serviceContainer.get("brokenScoped"), { message: "scoped inject boom" });
+  assert.throws(() => serviceContainer.get("brokenScoped"), { message: "scoped inject boom" });
+  assert.strictEqual(factoryCalls, 2);
+});
+
 test("has reports registered services regardless of instantiation", () => {
   const specBuilder = createServiceSpecBuilder();
   specBuilder.set<MyService>("known", () => ({ serviceName: "known" }));

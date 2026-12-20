@@ -96,7 +96,14 @@ export class ServiceContainerImpl implements ServiceContainer {
 
     const service = this.createServiceGuarded<T>(id);
     this.services.set(id, service);
-    this.executeInjection(id, service);
+    try {
+      this.executeInjection(id, service);
+    } catch (error) {
+      // the service is only fully initialized after injection succeeded;
+      // otherwise a half-injected instance would stay cached forever
+      this.services.delete(id);
+      throw error;
+    }
 
     return service;
   }
@@ -127,7 +134,12 @@ export class ServiceContainerImpl implements ServiceContainer {
 
     const service = this.createServiceGuarded<T>(id);
     ctxMap.set(ctx, service);
-    this.executeInjection(id, service);
+    try {
+      this.executeInjection(id, service);
+    } catch (error) {
+      ctxMap.delete(ctx);
+      throw error;
+    }
 
     return service;
   }
