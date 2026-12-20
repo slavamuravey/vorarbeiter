@@ -22,7 +22,7 @@ Public API is everything exported from `src/index.ts`:
 - **Factories** may be plain functions `(container) => T` or objects implementing `{ create(container) }`. Same duck-typing for injectors and context resolvers.
 - **Scopes**: shared = single instance cached in a Map; transient = new instance per `get`; scoped = one instance per resolved context object (WeakMap keyed by context). Scoped contexts commonly come from `AsyncLocalStorage`.
 - **Circular deps** detected via a `loading` Set during creation → throws `ServiceCircularReferenceError`; unknown id → `UnknownServiceError`.
-- Note: `has(id)` checks the *instantiated* services map, not the spec — it only returns true after a service has been created.
+- `has(id)` checks the spec (registered services), not the instantiation cache.
 
 ## Conventions
 

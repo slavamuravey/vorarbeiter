@@ -228,6 +228,22 @@ test("circular dependencies can be prevented with setter or property injection",
   assert.deepEqual(serviceContainer.get<HeadTail>("tail"), { head: "head", tail: "tail" });
 });
 
+test("has reports registered services regardless of instantiation", () => {
+  const specBuilder = createServiceSpecBuilder();
+  specBuilder.set<MyService>("known", () => ({ serviceName: "known" }));
+
+  const spec: ServiceSpec = specBuilder.getServiceSpec();
+
+  const serviceContainer: ServiceContainer = createServiceContainer(spec);
+
+  // registered but not yet created
+  assert.strictEqual(serviceContainer.has("known"), true);
+  serviceContainer.get("known");
+  assert.strictEqual(serviceContainer.has("known"), true);
+
+  assert.strictEqual(serviceContainer.has("unknown"), false);
+});
+
 test("transient service injector cannot recurse into itself", () => {
   const specBuilder = createServiceSpecBuilder();
   specBuilder

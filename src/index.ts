@@ -133,7 +133,7 @@ export class ServiceContainerImpl implements ServiceContainer {
   }
 
   has(id: ServiceId): boolean {
-    return this.services.has(id);
+    return this.spec.services.has(id);
   }
 
   private createServiceGuarded<T>(id: ServiceId): T {
