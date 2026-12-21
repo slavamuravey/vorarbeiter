@@ -8,8 +8,9 @@
     "url": "git+https://github.com/slavamuravey/vorarbeiter.git"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22.21.0"
   },
+  "packageManager": "npm@11.20.0",
   "sideEffects": false,
   "source": "src/index.ts",
   "main": "dist/vorarbeiter.cjs.js",
